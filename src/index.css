@@ -1,0 +1,162 @@
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --text-primary: #1d1d1f;
+  --text-secondary: #515155;
+  --text-tertiary: #646468;
+
+  --accent: #3452eb;
+  --accent-soft: rgba(52, 82, 235, 0.08);
+  --accent-border: rgba(52, 82, 235, 0.28);
+
+  --warning: #9a5b00;
+  --warning-soft: #fbf1de;
+  --warning-border: rgba(154, 91, 0, 0.28);
+
+  --good: #146c43;
+  --good-soft: rgba(20, 108, 67, 0.08);
+  --bad: #b3261e;
+
+  --teal: #116e63;
+  --teal-soft: rgba(17, 110, 99, 0.08);
+  --teal-border: rgba(17, 110, 99, 0.24);
+
+  --purple: #6d4fd6;
+  --purple-soft: rgba(109, 79, 214, 0.08);
+  --purple-border: rgba(109, 79, 214, 0.24);
+
+  /* Decision Panel's own "needs attention" identity — a soft blush/pink,
+     distinct from the amber used for the in-context bottleneck badge, so
+     the page-level alert and the stage-level flag read as two different
+     weights of signal. */
+  --attention: #b3364f;
+  --attention-soft: #fdf0f0;
+  --attention-border: rgba(179, 54, 79, 0.22);
+
+  /* Very subtle zone backgrounds — establish "performance" vs. "process"
+     at a glance without adding saturation. Decision Panel keeps its own
+     blush treatment and doesn't use either of these. */
+  --zone-metrics-bg: #f3f6fc;
+  --zone-workflow-bg: #faf7f2;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
+
+  --sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  color-scheme: light dark;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-raised: #232325;
+    --border: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text-primary: #f5f5f7;
+    --text-secondary: #b0b0b5;
+    --text-tertiary: #9a9a9f;
+
+    --accent: #7189f5;
+    --accent-soft: rgba(113, 137, 245, 0.14);
+    --accent-border: rgba(113, 137, 245, 0.35);
+
+    --warning: #e0a94a;
+    --warning-soft: rgba(224, 169, 74, 0.12);
+    --warning-border: rgba(224, 169, 74, 0.35);
+
+    --good: #4cb877;
+    --good-soft: rgba(76, 184, 119, 0.14);
+    --bad: #ff6b62;
+
+    --teal: #4fd1c5;
+    --teal-soft: rgba(79, 209, 197, 0.14);
+    --teal-border: rgba(79, 209, 197, 0.32);
+
+    --purple: #a996f0;
+    --purple-soft: rgba(169, 150, 240, 0.14);
+    --purple-border: rgba(169, 150, 240, 0.32);
+
+    --attention: #ff9bb0;
+    --attention-soft: #241417;
+    --attention-border: rgba(255, 155, 176, 0.3);
+
+    --zone-metrics-bg: #111420;
+    --zone-workflow-bg: #171310;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 0 0 var(--radius-sm) 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
